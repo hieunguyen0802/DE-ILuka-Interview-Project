@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "de-iluka-interview-project"
+version = "0.1.0"
+description = "Python data automation + validation runner (dbt-friendly)."
+requires-python = ">=3.10"
+dependencies = [
+  "pandas",
+  "pyarrow",
+  "pydantic",
+  "typer",
+  "rich",
+  "pyyaml",
+  "sqlalchemy",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+de-runner = "runner.cli:app"

@@ -1,0 +1,10 @@
+pandas
+pyarrow
+pydantic
+typer
+rich
+pyyaml
+sqlalchemy
+
+[dev]
+pytest

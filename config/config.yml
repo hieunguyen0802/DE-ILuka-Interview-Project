@@ -1,0 +1,26 @@
+project:
+  name: "data-automation-demo"
+
+input:
+  format: "csv"               # csv|parquet
+  path: "data/orders.csv"
+
+staging:
+  enabled: true
+  out_dir: "stage/orders"
+  out_format: "parquet"
+
+validation:
+  primary_key: "order_id"
+  required_columns: ["order_id", "customer_id", "order_date", "amount"]
+  not_null: ["order_id", "customer_id", "order_date"]
+  anomaly:
+    enabled: true
+    max_drop_ratio: 0.30
+    history_file: "state/rowcount_history.json"
+
+dbt:
+  enabled: false
+  project_dir: "transform"
+  profiles_dir: null
+  target: null
